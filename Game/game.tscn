@@ -1,0 +1,335 @@
+[gd_scene load_steps=11 format=3 uid="uid://c5qqmcf8occr2"]
+
+[ext_resource type="Script" path="res://Game/Game.gd" id="1_afj88"]
+[ext_resource type="Script" path="res://Game/SetupScreen.gd" id="2_lfkah"]
+[ext_resource type="Texture2D" uid="uid://3mu4ahhh565" path="res://CardPictures/red2.png" id="4_hoyxj"]
+[ext_resource type="Script" path="res://Game/CardClickArea.gd" id="4_lgejl"]
+[ext_resource type="Script" path="res://Game/PlaySpaceClickArea.gd" id="5_38qqe"]
+[ext_resource type="Script" path="res://ColourSound/ColourSound.gd" id="6_wrsha"]
+[ext_resource type="Script" path="res://Game/CustomRulesScreen.gd" id="7_u085a"]
+
+[sub_resource type="GDScript" id="GDScript_yem3t"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+		
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4c26"]
+size = Vector2(1039, 355)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wg3l7"]
+size = Vector2(1126, 186)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_afj88")
+
+[node name="SetupScreen" type="Node2D" parent="."]
+position = Vector2(125, 76)
+script = ExtResource("2_lfkah")
+
+[node name="Instructions" type="Label" parent="SetupScreen"]
+offset_left = -9.0
+offset_top = -47.0
+offset_right = 826.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 40
+text = "Select the number of players with the slider"
+
+[node name="SelectNum" type="Node2D" parent="SetupScreen"]
+
+[node name="NumPlayers" type="HSlider" parent="SetupScreen/SelectNum"]
+offset_left = -30.0
+offset_top = 156.0
+offset_right = 288.0
+offset_bottom = 250.0
+min_value = 2.0
+max_value = 7.0
+value = 2.0
+
+[node name="2Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_top = 68.0
+offset_right = 23.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 40
+text = "2"
+
+[node name="7Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 66.0
+offset_right = 329.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 40
+text = "7"
+
+[node name="ValueLabel" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 359.0
+offset_top = -61.0
+offset_right = 439.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 40
+
+[node name="5Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 66.0
+offset_right = 196.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 40
+text = "5"
+
+[node name="3Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 67.0
+offset_right = 79.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 40
+text = "3"
+
+[node name="4Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 65.0
+offset_right = 139.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 40
+text = "4"
+
+[node name="6Label" type="Label" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 63.0
+offset_right = 263.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 40
+text = "6"
+
+[node name="PlayComputer" type="Button" parent="SetupScreen/SelectNum/NumPlayers"]
+layout_mode = 0
+offset_left = -49.0
+offset_top = -109.0
+offset_right = 411.0
+offset_bottom = -26.0
+theme_override_font_sizes/font_size = 22
+text = "Press to play against the computer"
+
+[node name="CoverSquare" type="TextureRect" parent="SetupScreen/SelectNum"]
+light_mask = 0
+z_index = 1
+offset_left = 458.0
+offset_top = 56.0
+offset_right = 1008.0
+offset_bottom = 492.0
+texture = ExtResource("4_hoyxj")
+
+[node name="NumOk" type="Button" parent="SetupScreen/SelectNum"]
+offset_left = 49.0
+offset_top = 287.0
+offset_right = 185.0
+offset_bottom = 338.0
+text = "OK"
+script = SubResource("GDScript_yem3t")
+
+[node name="SelectName" type="Node2D" parent="SetupScreen"]
+
+[node name="EnterUsername" type="TextEdit" parent="SetupScreen/SelectName"]
+offset_left = 608.0
+offset_top = 176.0
+offset_right = 724.0
+offset_bottom = 212.0
+
+[node name="NameOk" type="Button" parent="SetupScreen/SelectName"]
+offset_left = 657.0
+offset_top = 315.0
+offset_right = 793.0
+offset_bottom = 366.0
+text = "OK"
+script = SubResource("GDScript_yem3t")
+
+[node name="Multiplayer" type="Button" parent="SetupScreen"]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="CardClickArea" type="Area2D" parent="."]
+visible = false
+script = ExtResource("4_lgejl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardClickArea"]
+position = Vector2(512.5, 465.5)
+shape = SubResource("RectangleShape2D_d4c26")
+
+[node name="ColorRect" type="ColorRect" parent="CardClickArea"]
+light_mask = 0
+z_index = -2
+offset_left = -7.0
+offset_top = 291.0
+offset_right = 1025.0
+offset_bottom = 653.0
+mouse_filter = 2
+color = Color(0.154584, 0.496979, 0.13826, 1)
+
+[node name="PlaySpaceClickArea" type="Area2D" parent="."]
+script = ExtResource("5_38qqe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlaySpaceClickArea"]
+visible = false
+position = Vector2(556, 176)
+shape = SubResource("RectangleShape2D_wg3l7")
+
+[node name="Play" type="Button" parent="."]
+visible = false
+offset_left = 1035.0
+offset_top = 362.0
+offset_right = 1115.0
+offset_bottom = 456.0
+text = "Play"
+
+[node name="Pass" type="Button" parent="."]
+visible = false
+offset_left = 1051.0
+offset_top = 523.0
+offset_right = 1135.0
+offset_bottom = 600.0
+text = "Pass"
+
+[node name="PlayerName" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 18.0
+offset_right = 194.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 35
+
+[node name="ErrorMessages" type="Label" parent="."]
+offset_left = 195.0
+offset_top = 31.0
+offset_right = 1030.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 35
+
+[node name="HowToPlayItems" type="Node2D" parent="."]
+z_index = 30
+
+[node name="MouseBlockRect" type="ColorRect" parent="HowToPlayItems"]
+visible = false
+offset_left = -209.0
+offset_top = 75.0
+offset_right = 1277.0
+offset_bottom = 768.0
+color = Color(0.301961, 0.411765, 1, 0)
+
+[node name="Exit_HowToPlay" type="Button" parent="HowToPlayItems"]
+z_index = 7
+offset_left = 975.0
+offset_top = 64.0
+offset_right = 1126.0
+offset_bottom = 106.0
+text = "How To Play"
+
+[node name="ColourSoundSettings" type="Node2D" parent="."]
+script = ExtResource("6_wrsha")
+
+[node name="BackgroundColour" type="ColorRect" parent="ColourSoundSettings"]
+z_index = -200
+offset_left = -71.0
+offset_top = -26.0
+offset_right = 1204.0
+offset_bottom = 703.0
+mouse_filter = 2
+color = Color(0.0705882, 0.254902, 0.113725, 1)
+
+[node name="ColOption1" type="Button" parent="ColourSoundSettings"]
+visible = false
+z_index = 30
+offset_left = 210.0
+offset_top = 263.0
+offset_right = 350.0
+offset_bottom = 303.0
+text = "Green"
+
+[node name="ColOption2" type="Button" parent="ColourSoundSettings"]
+visible = false
+z_index = 30
+offset_left = 212.0
+offset_top = 193.0
+offset_right = 352.0
+offset_bottom = 233.0
+text = "Blue"
+
+[node name="ColourSound" type="Button" parent="ColourSoundSettings"]
+z_index = 30
+offset_left = 981.0
+offset_top = 115.0
+offset_right = 1123.0
+offset_bottom = 153.0
+text = "Colour/ Sound"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="ColourSoundSettings"]
+
+[node name="SoundOption1" type="Button" parent="ColourSoundSettings"]
+visible = false
+z_index = 30
+offset_left = 108.0
+offset_top = 388.0
+offset_right = 218.0
+offset_bottom = 419.0
+text = "Soundtrack 1"
+
+[node name="SoundOption2" type="Button" parent="ColourSoundSettings"]
+visible = false
+z_index = 30
+offset_left = 269.0
+offset_top = 393.0
+offset_right = 379.0
+offset_bottom = 424.0
+text = "Soundtrack 2"
+
+[node name="SoundOff" type="Button" parent="ColourSoundSettings"]
+visible = false
+z_index = 30
+offset_left = 410.0
+offset_top = 384.0
+offset_right = 514.0
+offset_bottom = 435.0
+text = "Sound Off"
+
+[node name="CustomRulesScreen" type="Node2D" parent="."]
+script = ExtResource("7_u085a")
+
+[node name="CustomRulesSettings" type="Button" parent="CustomRulesScreen"]
+z_index = 30
+offset_left = 974.0
+offset_top = 17.0
+offset_right = 1140.0
+offset_bottom = 59.0
+text = "Custom Rules"
+
+[connection signal="start" from="SetupScreen" to="." method="_on_setup_screen_start"]
+[connection signal="pressed" from="SetupScreen/SelectNum/NumPlayers/PlayComputer" to="SetupScreen" method="_on_play_computer_pressed"]
+[connection signal="pressed" from="SetupScreen/SelectNum/NumOk" to="SetupScreen" method="_on_num_ok_pressed"]
+[connection signal="pressed" from="SetupScreen/SelectName/NameOk" to="SetupScreen" method="_on_name_ok_pressed"]
+[connection signal="clicked" from="CardClickArea" to="." method="_on_card_click_area_clicked"]
+[connection signal="clicked" from="PlaySpaceClickArea" to="." method="_on_play_space_area_clicked"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Pass" to="." method="_on_pass_pressed"]
+[connection signal="pressed" from="HowToPlayItems/Exit_HowToPlay" to="." method="_on_exit_how_to_play_pressed"]
+[connection signal="update_playspaces" from="ColourSoundSettings" to="." method="_on_colour_sound_settings_update_playspaces"]
+[connection signal="pressed" from="ColourSoundSettings/ColOption1" to="ColourSoundSettings" method="_on_col_option_1_pressed"]
+[connection signal="pressed" from="ColourSoundSettings/ColOption2" to="ColourSoundSettings" method="_on_col_option_2_pressed"]
+[connection signal="pressed" from="ColourSoundSettings/ColourSound" to="ColourSoundSettings" method="_on_colour_sound_pressed"]
+[connection signal="finished" from="ColourSoundSettings/MusicPlayer" to="ColourSoundSettings" method="_on_music_player_finished"]
+[connection signal="pressed" from="ColourSoundSettings/SoundOption1" to="ColourSoundSettings" method="_on_sound_option_1_pressed"]
+[connection signal="pressed" from="ColourSoundSettings/SoundOption2" to="ColourSoundSettings" method="_on_sound_option_2_pressed"]
+[connection signal="pressed" from="ColourSoundSettings/SoundOff" to="ColourSoundSettings" method="_on_sound_off_pressed"]
+[connection signal="pressed" from="CustomRulesScreen/CustomRulesSettings" to="." method="_on_custom_rules_settings_pressed"]

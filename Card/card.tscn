@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://clqqlwcaw503s"]
+
+[ext_resource type="Script" path="res://Card/Card.gd" id="1_g6ybc"]
+[ext_resource type="Texture2D" uid="uid://bx0l3tqinikj7" path="res://CardPictures/C1.png" id="2_covki"]
+[ext_resource type="Script" path="res://Card/CardArea.gd" id="3_4xh8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvyhj"]
+size = Vector2(234, 338)
+
+[node name="Card" type="Node2D"]
+visibility_layer = 2
+script = ExtResource("1_g6ybc")
+
+[node name="Image" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_covki")
+
+[node name="CardArea" type="Area2D" parent="."]
+script = ExtResource("3_4xh8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardArea"]
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_cvyhj")

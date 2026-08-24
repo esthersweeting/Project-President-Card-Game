@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7jeskxdvd313"]
+
+[ext_resource type="Script" path="res://HowToPlay/HowToPlay.gd" id="1_pe0eb"]
+
+[node name="HowToPlay" type="Node2D"]
+light_mask = 0
+z_index = 30
+script = ExtResource("1_pe0eb")
+
+[node name="Slide" type="TextureRect" parent="."]
+offset_right = 1154.0
+offset_bottom = 647.0
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="."]
+offset_left = 50.0
+offset_top = 350.0
+offset_right = 106.0
+offset_bottom = 382.0
+text = "Back"
+
+[node name="Next" type="Button" parent="."]
+offset_left = 1063.0
+offset_top = 350.0
+offset_right = 1119.0
+offset_bottom = 382.0
+text = "Next"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

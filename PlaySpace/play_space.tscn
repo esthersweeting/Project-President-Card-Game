@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://doslmvuir7swi"]
+
+[ext_resource type="Script" path="res://PlaySpace/PlaySpace.gd" id="1_1kliq"]
+[ext_resource type="Texture2D" uid="uid://cec2e07cusisx" path="res://PlaySpace/PlaySpaceBackground1.png" id="2_1ex5x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bc7v"]
+size = Vector2(116.5, 160)
+
+[node name="PlaySpace" type="Area2D"]
+script = ExtResource("1_1kliq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-89.75, -119)
+shape = SubResource("RectangleShape2D_4bc7v")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -100
+custom_minimum_size = Vector2(300, 400)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_1ex5x")
+
+[node name="BlueTint" type="ColorRect" parent="."]
+z_index = 120
+offset_left = -151.0
+offset_top = -200.0
+offset_right = -30.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(0.45098, 0.454902, 0.827451, 0.388235)

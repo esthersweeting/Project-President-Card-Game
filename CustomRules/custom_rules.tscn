@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cam6hpstb0bqe"]
+
+[ext_resource type="Script" path="res://CustomRules/CustomRules.gd" id="1_mkpa4"]
+
+[node name="CustomRules" type="Node2D"]
+z_index = 30
+script = ExtResource("1_mkpa4")
+
+[node name="TwoReset" type="CheckButton" parent="."]
+offset_left = 341.0
+offset_top = 198.0
+offset_right = 385.0
+offset_bottom = 237.0
+
+[node name="ResetWithTwo" type="Label" parent="."]
+offset_left = 136.0
+offset_top = 138.0
+offset_right = 570.0
+offset_bottom = 161.0
+text = "Make twos  a reset card that can be played on anything?"
+
+[node name="Yes" type="Label" parent="."]
+offset_left = 394.0
+offset_top = 207.0
+offset_right = 434.0
+offset_bottom = 230.0
+text = "Yes"
+
+[node name="No" type="Label" parent="."]
+offset_left = 301.0
+offset_top = 204.0
+offset_right = 330.0
+offset_bottom = 227.0
+text = "No"
+
+[connection signal="pressed" from="TwoReset" to="." method="_on_two_reset_pressed"]
